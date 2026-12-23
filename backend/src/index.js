@@ -431,12 +431,14 @@ async function build() {
     try {
       await client.query('BEGIN');
       await client.query(
+        // Notes change only when the request sends them: a season or episode
+        // update from the card sends neither and used to wipe the notes.
         `UPDATE media_entries SET
            title = COALESCE($1, title),
-           notes = $2,
+           notes = CASE WHEN $4::boolean THEN $2 ELSE notes END,
            updated_at = now()
          WHERE id = $3`,
-        [title?.trim() || null, notes?.trim() || null, id],
+        [title?.trim() || null, notes?.trim() || null, id, Object.prototype.hasOwnProperty.call(req.body || {}, 'notes')],
       );
 
       if ((entry.type === 'anime' || entry.type === 'tv') && (current_season != null || current_episode != null)) {
@@ -450,7 +452,8 @@ async function build() {
         );
       }
 
-      if (entry.type === 'music') {
+      // Same for music details: only when one of them is sent.
+      if (entry.type === 'music' && ['artist', 'album', 'song'].some(k => Object.prototype.hasOwnProperty.call(req.body || {}, k))) {
         const trimmed = { artist: artist?.trim() || null, album: album?.trim() || null, song: song?.trim() || null };
         if (!trimmed.artist && !trimmed.album && !trimmed.song) {
           return reply.code(400).send({ error: 'Music entries require at least one of: artist, album, song.' });
