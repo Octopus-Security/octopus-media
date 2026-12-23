@@ -5,6 +5,57 @@ active/finished status.
 
 Next.js frontend, Node API, PostgreSQL.
 
+## Using it
+
+1. **Add an anime or TV show.**
+   1. Open the app from the hub.
+   2. Tap the **Anime** tab or the **TV** tab.
+   3. Tap **+ Add**.
+   4. Type the name into **Title**.
+   5. Set **Starting Season** to the season you are on.
+   6. Set **Starting Episode** to the episode you are on.
+   7. Type anything you want to remember into **Notes**, or leave it empty.
+   8. Tap **Add**. It worked when the window closes and the show has its own card.
+2. **Add a movie.**
+   1. Tap the **Movies** tab.
+   2. Tap **+ Add**.
+   3. Type the name into **Title**.
+   4. Type anything you want to remember into **Notes**, or leave it empty.
+   5. Tap **Add**. It worked when the movie has its own card.
+3. **Add music.**
+   1. Tap the **Music** tab.
+   2. Tap **+ Add**.
+   3. Fill in at least one of **Artist**, **Album** or **Song**.
+   4. Tap **Add**. It worked when a card with those names appears.
+4. **Keep your place in a show.**
+   1. Tap the **Anime** tab or the **TV** tab.
+   2. Find the card for the show.
+   3. Tap **+** beside **E** after you watch an episode. **Warning: this erases the notes on that card.**
+   4. Check that the number beside **E** went up and **saving…** has gone.
+   5. Tap **−** beside **E** if you went one too far.
+5. **Move to another season.**
+   1. Find the card on the **Anime** tab or the **TV** tab.
+   2. Tap **+** beside **S**. **Warning: this puts the episode back to 1 and erases the notes on that card.**
+   3. Check that the number beside **S** went up and the number beside **E** says 1.
+6. **Mark something as finished.**
+   1. Find its card on the **Anime**, **Movies**, **TV** or **Music** tab.
+   2. Tap **✓ Finished**, or **✓ Listened** for music. **Warning: there is no button to move it back.**
+   3. Tap the **Finished** tab.
+   4. Check that it is listed there with today's date.
+7. **Say whether you liked it.**
+   1. Tap the **Finished** tab.
+   2. Tap **👍** or **👎** on the card. It worked when the button lights up.
+   3. Tap the same button again to clear your rating.
+8. **Look back through what you finished.**
+   1. Tap the **Finished** tab.
+   2. Next to **Sort:**, tap **Date**, **👍 First** or **👎 First**.
+   3. Next to **Type:**, tap the kind you want, or **All**.
+   4. Next to **Rating:**, tap **👍**, **👎** or **All**.
+9. **Remove something.**
+   1. Find its card.
+   2. Tap **✕** on the card. **Warning: it is deleted at once, with no question asked, and cannot be brought back.**
+   3. Check that the card is gone.
+
 ## Run it
 
 ```sh
