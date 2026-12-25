@@ -108,7 +108,7 @@ export default function HomePage() {
         {tab !== 'finished' && (
           <button
             onClick={() => setShowAdd(true)}
-            className="mb-1 px-3 py-1 rounded text-xs bg-accent hover:bg-accent-h text-bg font-semibold transition-colors"
+            className="mb-1 px-3 py-1 rounded text-xs bg-accent hover:bg-accent-h text-accent-ink font-semibold transition-colors"
           >
             + Add
           </button>

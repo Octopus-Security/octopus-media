@@ -73,6 +73,7 @@ The backend (`node src/index.js`, port 3001) needs PostgreSQL and the environmen
 - `db/init.sql`: the schema (`media_entries`, `episode_progress`, `music_details`, `ratings`). It runs only when the database volume is first created.
 - `frontend/app/`: Next.js app router. `page.tsx` (tabs and list; exports `EntryType` and `MediaEntry`), `login/page.tsx`, `api/[...path]/route.ts` (proxies `/api/*` to the backend).
 - `frontend/components/`: `AddEntryModal`, `EntryCard`, `FinishedTab`.
+- The suite look: `frontend/app/layout.tsx` imports the kit (tokens, `data-app="media"` accent, base, components, layout) before `globals.css` and puts the kit's theme boot in `<head>` (read at build by `next.config.mjs`). `frontend/tailwind.config.ts` maps every colour name onto a kit token, so use those names (`bg-surface`, `text-muted`, `bg-accent/15`, `text-danger`), never a stock Tailwind hue or a hex; `npm test` in `frontend/` checks it.
 - `frontend/middleware.ts`: redirects signed-out visitors to sign-in and back.
 - `docker-compose.yml`: frontend, backend and database; the database is on an internal-only network.
 

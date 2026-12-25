@@ -60,10 +60,10 @@ export default function EntryCard({ entry: e, onFinish, onUpdateProgress, onDele
   const inputCls = 'text-text text-sm w-10 text-center font-mono bg-transparent border border-transparent hover:border-border/50 focus:border-accent focus:outline-none rounded px-0.5 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none';
 
   const TYPE_BADGE: Record<string, string> = {
-    anime: 'bg-purple-900/50 text-purple-300',
-    movie: 'bg-blue-900/50 text-blue-300',
-    tv:    'bg-yellow-900/50 text-yellow-300',
-    music: 'bg-pink-900/50 text-pink-300',
+    anime: 'bg-accent/15 text-accent',
+    movie: 'bg-info/15 text-info',
+    tv:    'bg-warn/15 text-warn',
+    music: 'bg-pink/15 text-pink',
   };
 
   return (
@@ -129,7 +129,7 @@ export default function EntryCard({ entry: e, onFinish, onUpdateProgress, onDele
         </button>
         <button
           onClick={onDelete}
-          className="px-2 py-1.5 rounded text-xs text-muted hover:text-red-400 hover:bg-red-900/20 transition-colors"
+          className="px-2 py-1.5 rounded text-xs text-muted hover:text-danger hover:bg-danger/10 transition-colors"
           title="Remove"
         >✕</button>
       </div>

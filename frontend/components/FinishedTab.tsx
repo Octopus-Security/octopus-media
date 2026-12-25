@@ -13,10 +13,10 @@ type SortKey = 'date' | 'liked' | 'disliked';
 
 const TYPE_LABELS: Record<EntryType, string> = { anime: 'Anime', movie: 'Movie', tv: 'TV', music: 'Music' };
 const TYPE_BADGE: Record<string, string> = {
-  anime: 'bg-purple-900/50 text-purple-300',
-  movie: 'bg-blue-900/50 text-blue-300',
-  tv:    'bg-yellow-900/50 text-yellow-300',
-  music: 'bg-pink-900/50 text-pink-300',
+  anime: 'bg-accent/15 text-accent',
+  movie: 'bg-info/15 text-info',
+  tv:    'bg-warn/15 text-warn',
+  music: 'bg-pink/15 text-pink',
 };
 
 function entryLabel(e: MediaEntry) {
@@ -56,7 +56,7 @@ export default function FinishedTab({ entries, onRate, onDelete }: Props) {
           <span className="text-muted text-xs">Sort:</span>
           {([['date','Date'], ['liked','👍 First'], ['disliked','👎 First']] as [SortKey, string][]).map(([k, label]) => (
             <button key={k} onClick={() => setSort(k)}
-              className={`px-2 py-1 rounded text-xs transition-colors ${sort === k ? 'bg-accent text-bg font-semibold' : 'bg-surface-2 text-muted hover:text-text'}`}>
+              className={`px-2 py-1 rounded text-xs transition-colors ${sort === k ? 'bg-accent text-accent-ink font-semibold' : 'bg-surface-2 text-muted hover:text-text'}`}>
               {label}
             </button>
           ))}
@@ -67,7 +67,7 @@ export default function FinishedTab({ entries, onRate, onDelete }: Props) {
           <span className="text-muted text-xs">Type:</span>
           {(['all', 'anime', 'movie', 'tv', 'music'] as const).map(t => (
             <button key={t} onClick={() => setTypeFilter(t)}
-              className={`px-2 py-1 rounded text-xs capitalize transition-colors ${typeFilter === t ? 'bg-accent text-bg font-semibold' : 'bg-surface-2 text-muted hover:text-text'}`}>
+              className={`px-2 py-1 rounded text-xs capitalize transition-colors ${typeFilter === t ? 'bg-accent text-accent-ink font-semibold' : 'bg-surface-2 text-muted hover:text-text'}`}>
               {t === 'all' ? 'All' : TYPE_LABELS[t]}
             </button>
           ))}
@@ -78,7 +78,7 @@ export default function FinishedTab({ entries, onRate, onDelete }: Props) {
           <span className="text-muted text-xs">Rating:</span>
           {([['all','All'], ['thumbs_up','👍'], ['thumbs_down','👎']] as const).map(([k, label]) => (
             <button key={k} onClick={() => setRatingFilter(k)}
-              className={`px-2 py-1 rounded text-xs transition-colors ${ratingFilter === k ? 'bg-accent text-bg font-semibold' : 'bg-surface-2 text-muted hover:text-text'}`}>
+              className={`px-2 py-1 rounded text-xs transition-colors ${ratingFilter === k ? 'bg-accent text-accent-ink font-semibold' : 'bg-surface-2 text-muted hover:text-text'}`}>
               {label}
             </button>
           ))}
@@ -110,7 +110,7 @@ export default function FinishedTab({ entries, onRate, onDelete }: Props) {
                   onClick={() => onRate(e.id, e.rating === 'thumbs_up' ? null : 'thumbs_up')}
                   className={`flex-1 py-1.5 rounded text-sm transition-colors ${
                     e.rating === 'thumbs_up'
-                      ? 'bg-green-900/50 text-green-300 border border-green-700/50'
+                      ? 'bg-success/15 text-success border border-success/40'
                       : 'bg-surface-2 text-muted hover:text-text'
                   }`}
                 >👍</button>
@@ -118,13 +118,13 @@ export default function FinishedTab({ entries, onRate, onDelete }: Props) {
                   onClick={() => onRate(e.id, e.rating === 'thumbs_down' ? null : 'thumbs_down')}
                   className={`flex-1 py-1.5 rounded text-sm transition-colors ${
                     e.rating === 'thumbs_down'
-                      ? 'bg-red-900/50 text-red-300 border border-red-700/50'
+                      ? 'bg-danger/15 text-danger border border-danger/40'
                       : 'bg-surface-2 text-muted hover:text-text'
                   }`}
                 >👎</button>
                 <button
                   onClick={() => onDelete(e.id)}
-                  className="px-2 py-1.5 rounded text-xs text-muted hover:text-red-400 hover:bg-red-900/20 transition-colors"
+                  className="px-2 py-1.5 rounded text-xs text-muted hover:text-danger hover:bg-danger/10 transition-colors"
                   title="Remove"
                 >✕</button>
               </div>

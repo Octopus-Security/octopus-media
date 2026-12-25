@@ -1,5 +1,14 @@
 import type { Metadata } from 'next';
+// octopus-kit first: tokens (with Media's accent, from data-app="media" on <html>), then base, components and
+// layout, then this app's own CSS. tailwind.config.ts maps the class names onto the same tokens.
+import 'octopus-kit/tokens/tokens.css';
+import 'octopus-kit/tokens/accents.css';
+import 'octopus-kit/ui/base.css';
+import 'octopus-kit/ui/components.css';
+import 'octopus-kit/ui/layout.css';
 import './globals.css';
+// The theme boot applies the suite's saved light/dark choice and accent before first paint.
+const themeBoot = process.env.OCTOPUS_THEME_BOOT || ''; // inlined at build by next.config.mjs
 
 export const metadata: Metadata = {
   title: 'Octopus Media',
@@ -23,14 +32,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the theme boot sets data-theme on <html> before React hydrates.
+    <html lang="en" data-app="media" suppressHydrationWarning>
+      <head>
+        {themeBoot && <script dangerouslySetInnerHTML={{ __html: themeBoot }} />}
+      </head>
       <body className="bg-bg text-text-body min-h-screen">
-        <nav className="border-b border-border bg-surface px-6 py-3 flex items-center gap-3">
-          <span className="text-accent font-bold text-lg tracking-tight">Octopus</span>
-          <span className="text-text font-semibold text-lg">Media</span>
-          <div className="ml-auto">
-            <a href="/api/auth/logout" className="text-xs text-muted hover:text-text transition-colors">Sign out</a>
-          </div>
+        {/* The suite nav bar (octopus-kit .o-nav). */}
+        <nav className="o-nav" aria-label="Main">
+          <a href="/" className="o-nav__brand">Octopus Media</a>
+          <span className="o-nav__spacer" />
+          <a href="/api/auth/logout" className="o-nav__link">Sign out</a>
         </nav>
         <main className="max-w-5xl mx-auto px-4 py-6">{children}</main>
       </body>

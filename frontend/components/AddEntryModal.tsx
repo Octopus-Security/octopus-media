@@ -77,7 +77,7 @@ export default function AddEntryModal({ type, onClose, onCreated }: Props) {
           {/* Title (not music) */}
           {!isMusic && (
             <div>
-              <label className="block text-xs text-muted mb-1.5">Title <span className="text-red-400">*</span></label>
+              <label className="block text-xs text-muted mb-1.5">Title <span className="text-danger">*</span></label>
               <input
                 autoFocus
                 value={title} onChange={e => setTitle(e.target.value)}
@@ -142,7 +142,7 @@ export default function AddEntryModal({ type, onClose, onCreated }: Props) {
           </div>
 
           {error && (
-            <p className="text-red-400 text-xs">{error}</p>
+            <p className="text-danger text-xs">{error}</p>
           )}
 
           <div className="flex gap-2 justify-end">
@@ -151,7 +151,7 @@ export default function AddEntryModal({ type, onClose, onCreated }: Props) {
             </button>
             <button
               onClick={submit} disabled={saving}
-              className="px-4 py-2 rounded text-xs bg-accent hover:bg-accent-h text-bg font-semibold disabled:opacity-50 transition-colors"
+              className="px-4 py-2 rounded text-xs bg-accent hover:bg-accent-h text-accent-ink font-semibold disabled:opacity-50 transition-colors"
             >
               {saving ? 'Adding…' : 'Add'}
             </button>
