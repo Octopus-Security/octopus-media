@@ -8,6 +8,7 @@ const { Pool }     = require('pg');
 const { BUILD, STARTED_AT } = require('./build');
 const { createAppGate } = require('./appAccess');
 const safeguards = require('./safeguards');
+const { createUserData, onFastify } = require('./user-data');
 
 const pool = new Pool({
   host:     process.env.PGHOST     || 'db',
@@ -182,7 +183,7 @@ async function build() {
     // /health?probe=1 was falling through to the 401 — a monitor appending a
     // cache-buster got "not authenticated" from a service that was perfectly up.
     const bare = req.url.split('?')[0];
-    if (bare === '/health' || bare === '/api/build' || bare.startsWith('/api/auth/')) return;
+    if (bare === '/health' || bare === '/api/build' || bare === '/api/user-data' || bare.startsWith('/api/auth/')) return;
     if (!req.user) return reply.code(401).send({ error: 'Not authenticated' });
   });
 
@@ -192,12 +193,15 @@ async function build() {
   // so a denied person can still see who they are and sign out.
   app.addHook('preHandler', async (req, reply) => {
     const bare = req.url.split('?')[0];
-    if (bare === '/health' || bare === '/api/build' || bare.startsWith('/api/auth/')) return;
+    if (bare === '/health' || bare === '/api/build' || bare === '/api/user-data' || bare.startsWith('/api/auth/')) return;
     return appAccessGate(req, reply);
   });
 
   // ── Health ────────────────────────────────────────────────────────────────────
   app.get('/health', async () => ({ ok: true, service: 'octopus-media-backend' }));
+
+  // Export / delete my data. No session needed: auth calls it with a one-time ticket, checked inside.
+  app.post('/api/user-data', onFastify(createUserData({ pool, authUrl: AUTH_URL, select: ENTRY_SELECT })));
 
   // ── Deploy verification ───────────────────────────────────────────────────
   //
