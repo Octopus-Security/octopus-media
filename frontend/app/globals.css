@@ -2,24 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colours come from octopus-kit (tokens, accents, base: imported in app/layout.tsx); tailwind.config.ts maps
+   the class names onto the kit tokens. This file holds no colours of its own. */
 * { box-sizing: border-box; }
 
 body {
-  background-color: #0d0d0d;
-  color: #d4d4d4;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--o-bg);
+  color: var(--o-text);
+  font-family: var(--o-font-sans);
   margin: 0;
 }
 
-h1, h2, h3, h4 { color: #e8e8e8; margin-top: 0; }
+h1, h2, h3, h4 { color: var(--o-text); margin-top: 0; }
 
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #111; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #2ecc71; }
+::-webkit-scrollbar-track { background: var(--o-surface); }
+::-webkit-scrollbar-thumb { background: var(--o-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--o-accent); }
 
 /* Layout & text rules (octopus-kit docs/layout.md rules 1-7): only what this app did not already have. */
-html { background-color: #0d0d0d; }
+html { background-color: var(--o-bg); }
 body { overflow-x: clip; overflow-wrap: break-word; hyphens: manual; min-height: 100vh; min-height: 100dvh; }
 code, kbd { overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 img, video, svg { max-width: 100%; }

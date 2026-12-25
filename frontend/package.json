@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "next": "^16.4.3",
+    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/3eaf5b95ca3930280a9989e10b82629e328513bf",
     "react": "^18",
     "react-dom": "^18"
   },

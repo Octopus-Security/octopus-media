@@ -15,12 +15,21 @@ const SECURITY_HEADERS = [
   { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
 ];
 
+import { createRequire } from 'node:module';
+
+let themeBoot = '';
+try { themeBoot = createRequire(import.meta.url)('octopus-kit/tokens/theme-boot.cjs').source; } catch { /* kit missing: no boot */ }
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
   poweredByHeader: false,
+  // The kit's theme-boot snippet, read here in Node at build time and inlined into the bundle (layout.tsx puts
+  // it in <head>). Imported from the page itself it breaks, because the .cjs reads its sibling file from
+  // __dirname, which the bundler rewrites.
+  env: { OCTOPUS_THEME_BOOT: themeBoot },
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }];
   },
