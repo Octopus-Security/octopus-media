@@ -431,6 +431,13 @@ async function build() {
     if (!entry) return reply.code(404).send({ error: 'Not found.' });
 
     const { title, notes, current_season, current_episode, artist, album, song } = req.body;
+    // Refuse before the transaction starts: a return inside it would hand the pool a connection with the
+    // transaction still open, and later saves on that connection would be lost.
+    const trimmed = entry.type === 'music' && ['artist', 'album', 'song'].some(k => Object.prototype.hasOwnProperty.call(req.body || {}, k))
+      ? { artist: artist?.trim() || null, album: album?.trim() || null, song: song?.trim() || null } : null;
+    if (trimmed && !trimmed.artist && !trimmed.album && !trimmed.song) {
+      return reply.code(400).send({ error: 'Music entries require at least one of: artist, album, song.' });
+    }
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
@@ -457,11 +464,7 @@ async function build() {
       }
 
       // Same for music details: only when one of them is sent.
-      if (entry.type === 'music' && ['artist', 'album', 'song'].some(k => Object.prototype.hasOwnProperty.call(req.body || {}, k))) {
-        const trimmed = { artist: artist?.trim() || null, album: album?.trim() || null, song: song?.trim() || null };
-        if (!trimmed.artist && !trimmed.album && !trimmed.song) {
-          return reply.code(400).send({ error: 'Music entries require at least one of: artist, album, song.' });
-        }
+      if (trimmed) {
         await client.query(
           `INSERT INTO music_details (entry_id, artist, album, song) VALUES ($1,$2,$3,$4)
            ON CONFLICT (entry_id) DO UPDATE SET artist=$2, album=$3, song=$4`,
