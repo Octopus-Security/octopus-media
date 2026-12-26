@@ -87,13 +87,14 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Tab bar */}
-      <div className="flex gap-1 mb-6 border-b border-border pb-0">
+      {/* Tab bar. On a phone the Add button gets its own row above: beside five tabs it was pushed off the screen. */}
+      <div className="flex flex-col-reverse sm:flex-row gap-1 mb-6 border-b border-border pb-0">
+        <div className="flex gap-1">
         {TABS.map(t => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`px-4 py-2 text-sm font-medium rounded-t transition-colors border-b-2 -mb-px ${
+            className={`px-2 sm:px-4 py-2 text-sm font-medium rounded-t transition-colors border-b-2 -mb-px ${
               tab === t.key
                 ? 'border-accent text-accent'
                 : 'border-transparent text-muted hover:text-text'
@@ -102,13 +103,14 @@ export default function HomePage() {
             {t.label}
           </button>
         ))}
+        </div>
 
-        <div className="flex-1" />
+        <div className="hidden sm:block flex-1" />
 
         {tab !== 'finished' && (
           <button
             onClick={() => setShowAdd(true)}
-            className="mb-1 px-3 py-1 rounded text-xs bg-accent hover:bg-accent-h text-accent-ink font-semibold transition-colors"
+            className="self-end mb-1 px-3 py-1 rounded text-xs bg-accent hover:bg-accent-h text-accent-ink font-semibold transition-colors"
           >
             + Add
           </button>

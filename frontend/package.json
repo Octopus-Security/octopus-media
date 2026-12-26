@@ -9,8 +9,8 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "next": "^16.4.3",
-    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/3eaf5b95ca3930280a9989e10b82629e328513bf",
+    "next": "^16.5.3",
+    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/cc435bd496a5c27fb912b7bee8f75b78b298f2f2",
     "react": "^18",
     "react-dom": "^18"
   },

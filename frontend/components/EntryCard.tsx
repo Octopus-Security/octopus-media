@@ -84,11 +84,11 @@ export default function EntryCard({ entry: e, onFinish, onUpdateProgress, onDele
 
       {/* Episode controls */}
       {isEpisodic && (
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           {/* Season */}
           <div className="flex items-center gap-1">
             <span className="text-muted text-[10px] uppercase tracking-wider mr-0.5">S</span>
-            <button onClick={() => adjustSeason(-1)} className="w-5 h-5 rounded bg-surface-2 hover:bg-surface-3 text-muted hover:text-text text-xs flex items-center justify-center">−</button>
+            <button onClick={() => adjustSeason(-1)} aria-label="One season back" className="w-11 h-11 rounded bg-surface-2 hover:bg-surface-3 text-muted hover:text-text text-xs flex items-center justify-center">−</button>
             <input
               type="number"
               min={1}
@@ -98,12 +98,12 @@ export default function EntryCard({ entry: e, onFinish, onUpdateProgress, onDele
               onKeyDown={ev => ev.key === 'Enter' && (ev.target as HTMLInputElement).blur()}
               className={inputCls}
             />
-            <button onClick={() => adjustSeason(1)} className="w-5 h-5 rounded bg-surface-2 hover:bg-surface-3 text-muted hover:text-text text-xs flex items-center justify-center">+</button>
+            <button onClick={() => adjustSeason(1)} aria-label="One season on" className="w-11 h-11 rounded bg-surface-2 hover:bg-surface-3 text-muted hover:text-text text-xs flex items-center justify-center">+</button>
           </div>
           {/* Episode */}
           <div className="flex items-center gap-1">
             <span className="text-muted text-[10px] uppercase tracking-wider mr-0.5">E</span>
-            <button onClick={() => adjustEpisode(-1)} className="w-5 h-5 rounded bg-surface-2 hover:bg-surface-3 text-muted hover:text-text text-xs flex items-center justify-center">−</button>
+            <button onClick={() => adjustEpisode(-1)} aria-label="One episode back" className="w-11 h-11 rounded bg-surface-2 hover:bg-surface-3 text-muted hover:text-text text-xs flex items-center justify-center">−</button>
             <input
               type="number"
               min={1}
@@ -113,7 +113,7 @@ export default function EntryCard({ entry: e, onFinish, onUpdateProgress, onDele
               onKeyDown={ev => ev.key === 'Enter' && (ev.target as HTMLInputElement).blur()}
               className={inputCls}
             />
-            <button onClick={() => adjustEpisode(1)} className="w-5 h-5 rounded bg-surface-2 hover:bg-surface-3 text-muted hover:text-text text-xs flex items-center justify-center">+</button>
+            <button onClick={() => adjustEpisode(1)} aria-label="One episode on" className="w-11 h-11 rounded bg-surface-2 hover:bg-surface-3 text-muted hover:text-text text-xs flex items-center justify-center">+</button>
           </div>
           {saving && <span className="text-muted text-[10px]">saving…</span>}
         </div>
