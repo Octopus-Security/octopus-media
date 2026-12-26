@@ -20,3 +20,7 @@ test('notes change only when the request sends them', () => {
 test('music details change only when one of them is sent', () => {
   assert.match(body, /\['artist', 'album', 'song'\]\.some/);
 });
+
+test('nothing returns to the visitor between BEGIN and COMMIT', () => {
+  for (const [, inside] of src.matchAll(/query\('BEGIN'\)([\s\S]*?)query\('COMMIT'\)/g)) assert.doesNotMatch(inside, /\breturn\b/);
+});
