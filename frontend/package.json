@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "next": "^16.5.3",
-    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/de8363387f4dcc6c7936930a12d56513f8ac023b",
+    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/cc435bd496a5c27fb912b7bee8f75b78b298f2f2",
     "react": "^18",
     "react-dom": "^18"
   },
