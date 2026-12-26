@@ -137,7 +137,7 @@ async function build() {
   });
 
   // ── Plugins ──────────────────────────────────────────────────────────────────
-  await app.register(cors, { origin: process.env.CORS_ORIGIN || true, credentials: true });
+  await app.register(cors, { origin: safeguards.corsOrigin(process.env.CORS_ORIGIN, PUBLIC_URL), credentials: true });
   await app.register(cookie);
 
   // No IP allowlist. This used to call cortex's /api/check-ip on every request,
@@ -152,7 +152,7 @@ async function build() {
   app.addHook('preHandler', async (req, reply) => {
     if (!req.url.startsWith('/api/internal/')) return;
     const given = req.headers['x-internal-secret'];
-    if (!INTERNAL_SECRET || given !== INTERNAL_SECRET) {
+    if (!safeguards.sameSecret(given, INTERNAL_SECRET)) {
       return reply.code(401).send({ error: 'Invalid internal secret.' });
     }
     // Resolve the acting account HERE, once, so every internal route below
