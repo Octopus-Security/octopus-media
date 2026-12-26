@@ -118,4 +118,22 @@ function noStoreWhenSignedIn({ cookie = 'octopus_sso' } = {}) {
   };
 }
 
-module.exports = { secureHeaders, idleTimeout, safeError, auditLine, readCookie, noStoreWhenSignedIn };
+/**
+ * Which page may call this API with the sign-in cookie. CORS_ORIGIN when it is set; otherwise only the
+ * app's own address, never `true` (every site, cookie included). docker-compose sets CORS_ORIGIN, so the
+ * live stack never used the fallback; a stack started without it would have answered any site.
+ */
+function corsOrigin(configured, publicUrl) {
+  const set = String(configured || '').trim();
+  if (set) return set;
+  try { return new URL(publicUrl).origin; } catch { return false; }
+}
+
+/** The internal secret, compared in constant time. An unset secret matches nothing. */
+function sameSecret(given, expected) {
+  if (!expected) return false;
+  const a = Buffer.from(String(given || '')), b = Buffer.from(String(expected));
+  return a.length === b.length && require('crypto').timingSafeEqual(a, b);
+}
+
+module.exports = { secureHeaders, idleTimeout, safeError, auditLine, readCookie, noStoreWhenSignedIn, corsOrigin, sameSecret };
