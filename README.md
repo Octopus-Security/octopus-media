@@ -30,12 +30,12 @@ Next.js frontend, Node API, PostgreSQL.
 4. **Keep your place in a show.**
    1. Tap the **Anime** tab or the **TV** tab.
    2. Find the card for the show.
-   3. Tap **+** beside **E** after you watch an episode. **Warning: this erases the notes on that card.**
+   3. Tap **+** beside **E** after you watch an episode.
    4. Check that the number beside **E** went up and **saving…** has gone.
    5. Tap **−** beside **E** if you went one too far.
 5. **Move to another season.**
    1. Find the card on the **Anime** tab or the **TV** tab.
-   2. Tap **+** beside **S**. **Warning: this puts the episode back to 1 and erases the notes on that card.**
+   2. Tap **+** beside **S**. **Warning: this puts the episode back to 1.**
    3. Check that the number beside **S** went up and the number beside **E** says 1.
 6. **Mark something as finished.**
    1. Find its card on the **Anime**, **Movies**, **TV** or **Music** tab.
