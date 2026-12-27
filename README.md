@@ -84,3 +84,28 @@ The backend (`node src/index.js`, port 3001) needs PostgreSQL and the environmen
 - **A media type.** Update the `CHECK` on `media_entries.type` in `db/init.sql` (and the live database), the type checks in `backend/src/index.js` (search for `'anime'`), and `EntryType`, the tab list in `frontend/app/page.tsx` and the labels in `frontend/components/AddEntryModal.tsx`.
 - **A page or component.** A file under `frontend/app/` or `frontend/components/`; calls go through `/api/...`, which the catch-all route proxies.
 - **An environment variable.** Pass it in `docker-compose.yml` under the service that reads it (the container does not see anything else) and add it to `.env.example`. The frontend middleware runs in the edge runtime, where `process.env` is inlined at build time, so a runtime-only variable there does nothing.
+
+## Routes
+
+The backend (`backend/src/index.js`, Fastify). The Next.js frontend serves the pages.
+
+| Path | Method | Auth | Purpose |
+|---|---|---|---|
+| `/health` | GET | none | `{ ok, service }` liveness |
+| `/api/build` | GET | none | build stamp, so a deploy can be checked |
+| `/api/user-data` | POST | one-time ticket from auth | export or delete one person's data |
+| `/api/auth/access` | GET | none | 200 allowed, 401 signed out, 403 signed in but not given the app; used by the page middleware |
+| `/api/auth/login` | POST | none | answers that sign-in is central, with the sign-in page's address |
+| `/api/auth/logout` | GET, POST | none | redirects to auth's sign-out and back |
+| `/api/auth/me` | GET | none (401 when signed out) | who is signed in |
+| `/api/entries` | GET | signed in, app access | list your entries |
+| `/api/entries` | POST | signed in, app access | add an entry |
+| `/api/entries/:id` | PATCH | signed in, app access | change an entry; notes change only when sent |
+| `/api/entries/:id/finish` | PATCH | signed in, app access | mark an entry finished |
+| `/api/entries/:id/rate` | PATCH | signed in, app access | rate an entry |
+| `/api/entries/:id` | DELETE | signed in, app access | delete an entry |
+| `/api/internal/entries` | GET | `x-internal-secret` (cortex) | list an account's entries, filtered by status and type |
+| `/api/internal/entries` | POST | `x-internal-secret` (cortex) | add an entry by title |
+| `/api/internal/progress` | POST | `x-internal-secret` (cortex) | set or advance season and episode, found by title |
+
+Gates run in this order (all `preHandler` hooks): the internal secret for `/api/internal/*` (fails closed if `INTERNAL_SECRET` is unset), the SSO cookie, the sign-in gate, then the app access gate. `/health`, `/api/build`, `/api/user-data` and `/api/auth/*` skip the last two. Keep this table in the same commit as a route change.
